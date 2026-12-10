@@ -24,6 +24,30 @@
           "value": "该猜想将两个由周期移位递推定义的数组的对角线都与经典的大施罗德数列联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Row zero is constant for all columns. Positive rows use the preceding row up to and including the diagonal. Index zero gives the entry at (1, 1) and the sequence term 1.",
+        "correspondence": {
+          "conclusion": "For each n the array value at row and column n+1 equals the large Schröder number at index n for each of the two shifts.",
+          "correspondence": "The successor-row pattern implements the source’s positive-row recurrence. The two explicit Lean functions implement the source shifts and the conjunction implements “both”.",
+          "definitions": "The frozen array follows the constant zero row and the two positive-row rules. Natural remainder defines the two shifts and Nat.largeSchroder denotes A006318.",
+          "hypotheses": "The array is defined for a natural-valued natural function. The target specializes it to the two source shifts and quantifies over the full natural index domain.",
+          "reviewer": "site-review-Jirg0vHKzoKJrqhHHgV1SJVMxt0VEc6LMRLHRITN1Ek",
+          "scope": "The audit covers the joint A376317 COMMENTS conjecture. The A215973 identity in FORMULA concerns the separate period-four sequence and has its own source coordinate.",
+          "source_statement": "OEIS A376317 gives the recurrence and diagonal indexing in the heading and asks in COMMENTS whether both shifts give A006318."
+        },
+        "dependencies": "The frozen definition uses lexicographic recursion on row and column. The target imports Mathlib’s large Schröder sequence and the cited proof uses the fixed Trureturing theorem.",
+        "domains": "The shift has type ℕ → ℕ and the array has two natural indices and natural values. The index of the conjunction and of the sequence is natural.",
+        "evidence": {
+          "audit_sha256": "f34a0d99ca2e2a700618a66f2633f4945cc4b58af761407e8c43a1450551db3b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b489ab21532a3de1c46fa4b423cdd7395d56972ccddf7b383790b751b057129f"
+        },
+        "nonvacuity": "Both specified functions are total and the natural index domain contains zero. Each diagonal claim applies to the actual array value at (1, 1).",
+        "preparer": "site-publication-4e46bba5d48e83b59dc7fb55e1808db8fa508941",
+        "reviewer": "site-review-Jirg0vHKzoKJrqhHHgV1SJVMxt0VEc6LMRLHRITN1Ek",
+        "source_sha256": "29bbe488c037d8c3100db3d3f3094929d15db406682f47d5fcf6e6e3ffbb6956",
+        "target_digest": "922f0f594dc1fbd3994b9c4d750a3cfaa2746a49326a8df2dd15eebbe7740e58"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "4e46bba5d48e83b59dc7fb55e1808db8fa508941",
         "sha256": "29bbe488c037d8c3100db3d3f3094929d15db406682f47d5fcf6e6e3ffbb6956"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "922f0f594dc1fbd3994b9c4d750a3cfaa2746a49326a8df2dd15eebbe7740e58"
     }
   }
