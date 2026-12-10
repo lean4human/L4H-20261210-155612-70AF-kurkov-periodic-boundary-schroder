@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155612-70AF-kurkov-periodic-boundary-schroder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a function $f:\\mathbb{N}\\to\\mathbb{N}$, define the array $P_f:\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ by\n$$\nP_f(n,m)=\n\\begin{cases}\n1 & n=0,\\\\\nP_f(n-1,m) & n\\ge 1,\\ m\\le n,\\\\\nP_f(n,m-1)+P_f(n-1,m+f(m-n)) & n\\ge 1,\\ m>n.\n\\end{cases}\n$$\nSet $f_2(d)=d\\bmod 2$ and let $f_3(d)$ be $0$ when $3\\mid d$ and $1$ otherwise. Is it true that for every $n\\in\\mathbb{N}$,\n$$\nP_{f_2}(n+1,n+1)=S_n\n\\quad\\text{and}\\quad\nP_{f_3}(n+1,n+1)=S_n,\n$$\nwhere $S_n$ is the $n$-th large Schröder number (OEIS A006318)?",
+          "title": "Kurkov’s periodic boundary recurrence conjecture for the large Schröder numbers",
+          "value": "The conjecture identifies the diagonals of two recursively defined arrays with the same classical sequence of large Schröder numbers."
+        },
+        "zh": {
+          "statement": "给定函数 $f:\\mathbb{N}\\to\\mathbb{N}$，定义数组 $P_f:\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ 如下。\n$$\nP_f(n,m)=\n\\begin{cases}\n1 & n=0,\\\\\nP_f(n-1,m) & n\\ge 1,\\ m\\le n,\\\\\nP_f(n,m-1)+P_f(n-1,m+f(m-n)) & n\\ge 1,\\ m>n.\n\\end{cases}\n$$\n令 $f_2(d)=d\\bmod 2$。当 $3\\mid d$ 时令 $f_3(d)=0$，其余情形令 $f_3(d)=1$。设 $S_n$ 为第 $n$ 个大施罗德数（OEIS A006318）。是否对每个 $n\\in\\mathbb{N}$ 都有以下两个等式？\n$$\nP_{f_2}(n+1,n+1)=S_n\n\\qquad\nP_{f_3}(n+1,n+1)=S_n.\n$$",
+          "title": "库尔科夫关于大施罗德数的周期边界递推猜想",
+          "value": "该猜想将两个由周期移位递推定义的数组的对角线都与经典的大施罗德数列联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A376317, COMMENTS, the conjecture beginning “Conjecture: cases f(n) = n mod 2”. The entry heading defines the array and diagonal indexing.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed the two-shift conjecture in A376317. Trureturing proved both identities for all natural indices in PeriodicBoundarySchroder.result, cited at its fixed revision in reference [5].",
+        "revision": "4e46bba5d48e83b59dc7fb55e1808db8fa508941",
+        "sha256": "29bbe488c037d8c3100db3d3f3094929d15db406682f47d5fcf6e6e3ffbb6956"
+      },
+      "state": "preparing",
+      "target_digest": "922f0f594dc1fbd3994b9c4d750a3cfaa2746a49326a8df2dd15eebbe7740e58"
+    }
+  }
 }
