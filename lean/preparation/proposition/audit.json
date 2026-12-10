@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base pattern covers (0, 0) and every (0, m) with m positive. It has priority over the positive-row clauses.",
+      "clause": "array-domain-and-zero-row",
+      "conclusion": "At every column m the row-zero array value is the natural number 1, as in the source heading.",
+      "definitions": "The two natural inputs index the row and column of a natural-valued array. The first pattern assigns 1 at row zero.",
+      "dependencies": "The base row is constant and requires only the natural-number type and its unit numeral.",
+      "hypotheses": "The base row is selected by n = 0 with m arbitrary. Both shifts satisfy the stated natural-function domain.",
+      "nonvacuity": "For either proposed shift, the base definition applies to all natural columns and gives P_f(0, 0) = 1.",
+      "quantifiers": "The definition takes a natural-valued shift on all natural inputs and assigns the base row at every natural column.",
+      "scope_and_credit": "The row-zero rule belongs to Kurkov’s A376317 array definition and is used for both proposed shifts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column zero and the diagonal m = r satisfy the non-strict inequality. Row zero uses the constant base rule.",
+      "clause": "positive-row-at-or-below-diagonal",
+      "conclusion": "The branch preserves the column and assigns P_f(r − 1, m) to P_f(r, m).",
+      "definitions": "The successor pattern writes the current row r as n + 1. The recursive call at row n is the array value one row earlier.",
+      "dependencies": "The recursive call decreases the row with the column held fixed, so the pair decreases lexicographically.",
+      "hypotheses": "The tested condition m ≤ n + 1 is exactly m ≤ r in the successor pattern. The natural column domain supplies 0 ≤ m.",
+      "nonvacuity": "At row 1, columns 0 and 1 both enter this branch, giving the corresponding row-zero values.",
+      "quantifiers": "This rule covers every positive row r and every natural column m satisfying m ≤ r.",
+      "scope_and_credit": "The below-diagonal rule and its inclusive diagonal boundary come from Kurkov’s A376317 heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = r + 1 the shift receives 1 and the same-row summand is on the diagonal. The m = r case uses the preceding branch.",
+      "clause": "positive-row-above-diagonal",
+      "conclusion": "The sum has the two source summands in the same roles, with the shift applied to m − r inside the preceding-row column.",
+      "definitions": "The first summand uses the same row and the preceding column. The second uses the preceding row and column m + f(m − r).",
+      "dependencies": "The first call decreases the column and the second decreases the row. The declared lexicographic measure accommodates the increased column.",
+      "hypotheses": "In the successor pattern the else branch gives m > r, so both m − 1 and m − r are ordinary nonnegative differences.",
+      "nonvacuity": "For example, (r, m) = (1, 2) is in this branch, and both recursive arguments are in the natural array domain.",
+      "quantifiers": "The second positive-row rule applies for every r ≥ 1 and every natural m with m > r.",
+      "scope_and_credit": "Kurkov’s A376317 heading supplies this recurrence, which is specialized to the two COMMENTS shifts in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift takes 0 on even inputs, including 0, and takes 1 on odd inputs, including the first positive difference.",
+      "clause": "period-two-shift",
+      "conclusion": "The first diagonal equality specializes the array to the natural remainder modulo 2.",
+      "definitions": "The Lean natural remainder expression d % 2 gives the source value d mod 2.",
+      "dependencies": "This specialization uses the natural remainder operation and the general array recurrence.",
+      "hypotheses": "Within the above-diagonal recursion the function sees the positive difference. The same function is total on natural numbers.",
+      "nonvacuity": "Natural inputs 1 and 2 realize the two possible remainder values and the array is defined with this shift.",
+      "quantifiers": "The shift is a function on every natural difference d. Its diagonal identity is quantified over every natural index.",
+      "scope_and_credit": "The period-two shift is the first case proposed in Kurkov’s A376317 COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 0 and d = 3 the conditional returns 0. At d = 1 and d = 2 it returns 1.",
+      "clause": "period-three-shift",
+      "conclusion": "The second diagonal equality specializes the array to the conditional returning 0 on multiples of 3 and 1 on the other residues.",
+      "definitions": "A natural remainder modulo 3 is zero exactly when 3 divides d, so the conditional is the source indicator of a positive remainder.",
+      "dependencies": "The conditional uses the decidable natural remainder test and the array’s natural-function parameter.",
+      "hypotheses": "The rule has a fixed modulus of 3 and a natural argument. The recurrence calls it with the positive column-minus-row difference.",
+      "nonvacuity": "Inputs 1, 2 and 3 occur as above-diagonal differences and realize all residue cases used in the source.",
+      "quantifiers": "The period-three shift is defined for every natural difference d. Its diagonal identity uses the same universal index as the first case.",
+      "scope_and_credit": "The period-three shift is the second case proposed in Kurkov’s A376317 COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial value is S_0 = 1, and at n = 0 the one summand S_0 S_0 gives S_1 = 2.",
+      "clause": "large-schroder-sequence",
+      "conclusion": "The same value Nat.largeSchroder n is the right-hand side of each diagonal identity.",
+      "definitions": "Mathlib’s Nat.largeSchroder is the zero-based large Schröder sequence A006318, characterized by the stated initial term and convolution recurrence.",
+      "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Schroder for Nat.largeSchroder.",
+      "hypotheses": "The convolution ranges over 0 ≤ k ≤ n, so n − k is a natural index of a previously determined term.",
+      "nonvacuity": "The initial value and the finite recursive sum determine a natural number at each index, beginning with 1 and 2.",
+      "quantifiers": "The initial term has index 0 and the recurrence determines S_(n+1) for each natural index n from terms at indices at most n.",
+      "scope_and_credit": "A006318 identifies the classical number sequence. Kurkov’s conjecture identifies each shifted diagonal with that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the successor pair is (1, 1), which reduces by the inclusive boundary rule to P_f(0, 1) = 1.",
+      "clause": "joint-diagonal-identities",
+      "conclusion": "The two equalities are conjoined as a positive proposition. This represents the source wording that both shifts give A006318.",
+      "definitions": "The source diagonal a(n) = P(n+1,n+1) uses successor row and column. Both right-hand sides use the sequence at index n.",
+      "dependencies": "The statement uses the frozen natural array and Mathlib’s sequence. The registered Trureturing theorem proves the same conjunction for arbitrary n.",
+      "hypotheses": "The array and the two specified shifts supply the data. The universal index has natural-number type and carries no auxiliary premise.",
+      "nonvacuity": "There is a natural index 0 and both fixed shifts define total arrays, so the proposition includes an actual base obligation for each shift.",
+      "quantifiers": "The Lean binder ∀ n : ℕ applies to both conjuncts, so the statement makes both claims at every index including zero.",
+      "scope_and_credit": "Kurkov posed the two-case conjecture in COMMENTS. Trureturing supplies its fixed Lean proof. The separate FORMULA conjecture concerns the original period-four sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b489ab21532a3de1c46fa4b423cdd7395d56972ccddf7b383790b751b057129f",
+  "repository": "lean4human/L4H-20261210-155612-70AF-kurkov-periodic-boundary-schroder",
+  "reviewer_operation": "site-review-Jirg0vHKzoKJrqhHHgV1SJVMxt0VEc6LMRLHRITN1Ek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked A376317’s heading, zero-based OFFSET and complete two-case COMMENTS conjecture against the frozen README and Lean target. The clauses cover the array domain and all three recurrence branches, each shift, the large Schröder sequence, and the universal conjunction at the stated diagonal. The separately stated FORMULA identity uses the period-four array and A215973 and has its own docket entry.",
+  "source_digest": "29bbe488c037d8c3100db3d3f3094929d15db406682f47d5fcf6e6e3ffbb6956",
+  "target_id": "proposition"
+}
