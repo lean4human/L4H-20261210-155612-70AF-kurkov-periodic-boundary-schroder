@@ -17,13 +17,15 @@ private theorem kurkovPeriodicBoundaryArray_eq (f : ℕ → ℕ) (n : ℕ) :
     conv_lhs => rw [kurkovPeriodicBoundaryArray]
     conv_rhs => rw [P]
     by_cases h : m ≤ n + 1
-    · simpa only [if_pos h] using ihRow m
+    · rw [ite_eq_left h, ite_eq_left h, ihRow]
     · have hm : m - 1 < m := by omega
-      simpa only [if_neg h] using
-        congrArg₂ Nat.add (ihColumn (m - 1) hm) (ihRow (m + f (m - (n + 1))))
+      rw [ite_eq_right h, ite_eq_right h, ihColumn (m - 1) hm,
+        ihRow (m + f (m - (n + 1)))]
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
   intro n
-  simpa only [kurkovPeriodicBoundaryArray_eq, f2, f3] using
-    D5.S1.Recurrence.Algebraic.PeriodicBoundarySchroder.result n
+  rw [kurkovPeriodicBoundaryArray_eq, kurkovPeriodicBoundaryArray_eq]
+  change P f2 (n + 1) (n + 1) = Nat.largeSchroder n ∧
+    P f3 (n + 1) (n + 1) = Nat.largeSchroder n
+  exact D5.S1.Recurrence.Algebraic.PeriodicBoundarySchroder.result n
